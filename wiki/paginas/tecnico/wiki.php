@@ -106,7 +106,7 @@
 </div>
 <p>El orden del catálogo es el orden del menú lateral y de los botones «Anterior / Siguiente».</p>
 <h2 id="datos-de-ejemplo">Datos de ejemplo actuales</h2>
-<p>wiki/herramientas/datos_ejemplo.sql contiene ocho clientes, diez productos y ocho facturas ficticias en Pagado y Cancelado, con los nombres, unidades y precios históricos requeridos por las cinco tablas. Las fechas de factura se calculan respecto del día de importación para demostrar la regla de cancelación. El stock del catálogo representa una existencia actual de ejemplo.</p>
+<p>wiki/herramientas/datos_ejemplo.sql contiene ocho clientes, diez productos y ocho facturas ficticias en Pagado y Cancelado, con los nombres, unidades y precios históricos requeridos por las cinco tablas. Las fechas de factura se calculan respecto del día de importación para demostrar la regla de cancelación. Las existencias del catálogo representan cantidades ficticias.</p>
 <p>Importa primero una copia de db.sql en una base nueva con prefijo la_unica_test_. Ajusta CREATE DATABASE y USE al mismo nombre en ambas copias. No es una migración ni un conjunto para una base de trabajo ya poblada.</p>
 <h2 id="regenerar-las-capturas">Regenerar las capturas numeradas</h2>
 <p>capturas.mjs conserva los recuadros y números naranjas de esta wiki y toma imágenes de la aplicación real. Requiere Node.js 20 o posterior, Playwright, Sharp, Brave/Chromium y PHP. Las dependencias de esta herramienta no son necesarias para ejecutar el aplicativo.</p>

@@ -119,47 +119,54 @@ require __DIR__ . '/../includes/menu.php';
     </div>
 <?php else: ?>
     <div class="tabla-wrap tabla-contenedor">
-        <table class="tabla">
-            <thead>
-                <tr>
-                    <th scope="col">ID</th>
-                    <th scope="col">Nombre</th>
-                    <th scope="col">Unidad</th>
-                    <th scope="col">Existencias</th>
-                    <th scope="col" class="texto-derecha">Precio unitario</th>
-                    <th scope="col">Detalles</th>
-                    <th scope="col" class="texto-derecha">Acciones</th>
+        <table class="tabla listado-adaptable" role="table">
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th role="columnheader" scope="col">ID</th>
+                    <th role="columnheader" scope="col">Nombre</th>
+                    <th role="columnheader" scope="col">Unidad</th>
+                    <th role="columnheader" scope="col">Existencias</th>
+                    <th role="columnheader" scope="col" class="texto-derecha">Precio unitario</th>
+                    <th role="columnheader" scope="col">Detalles</th>
+                    <th role="columnheader" scope="col" class="texto-derecha">Acciones</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
                 <?php foreach ($productos as $producto): ?>
-                    <tr>
-                        <td>
+                    <tr role="row">
+                        <td role="cell">
+                            <span class="listado-etiqueta" aria-hidden="true">ID</span>
                             <span class="chip-id">#<?= h($producto['id_producto']) ?></span>
                         </td>
-                        <td>
+                        <td role="cell">
+                            <span class="listado-etiqueta" aria-hidden="true">Nombre</span>
                             <span class="celda-destacada"><?= h($producto['nombre']) ?></span>
                         </td>
-                        <td>
+                        <td role="cell">
+                            <span class="listado-etiqueta" aria-hidden="true">Unidad</span>
                             <span class="insignia-unidad"><?= h($producto['unidad_medida']) ?></span>
                         </td>
-                        <td>
+                        <td role="cell">
+                            <span class="listado-etiqueta" aria-hidden="true">Existencias</span>
                             <?php if ((int)$producto['stock'] === 0): ?>
                                 <span class="insignia-stock agotado">0 (Agotado)</span>
                             <?php else: ?>
                                 <span class="insignia-stock disponible"><?= h($producto['stock']) ?></span>
                             <?php endif; ?>
                         </td>
-                        <td class="celda-precio">
+                        <td role="cell" class="celda-precio">
+                            <span class="listado-etiqueta" aria-hidden="true">Precio unitario</span>
                             $ <?= number_format((float)$producto['precio_unitario'], 2, ',', '.') ?>
                         </td>
-                        <td>
+                        <td role="cell">
+                            <span class="listado-etiqueta" aria-hidden="true">Detalles</span>
                             <span class="insignia-facturas <?= (int)$producto['total_detalles'] > 0 ? 'con-facturas' : 'sin-facturas' ?>">
                                 <?= h($producto['total_detalles']) ?> <?= (int)$producto['total_detalles'] === 1 ? 'detalle' : 'detalles' ?>
                             </span>
                         </td>
-                        <td>
-                            <div class="acciones" style="justify-content: flex-end;">
+                        <td role="cell" class="listado-acciones">
+                            <span class="listado-etiqueta" aria-hidden="true">Acciones</span>
+                            <div class="acciones acciones-listado">
                                 <a class="editar" href="editar_producto.php?id=<?= h($producto['id_producto']) ?>" title="Editar producto #<?= h($producto['id_producto']) ?>">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />

@@ -22,8 +22,8 @@
 <p><strong>Llena la primera línea.</strong></p>
 <figure class="captura"><img src="img/facturas-paso-linea.webp" alt="Primera línea de la factura" loading="lazy"><figcaption>Primera línea de la factura</figcaption></figure>
 <ul>
-<li><span class="marca-num">1</span> <strong>Producto</strong>: cada opción muestra unidad, precio y stock.</li>
-<li><span class="marca-num">2</span> <strong>Cantidad</strong>: número entero mayor que 0. No deja pasar del stock disponible.</li>
+<li><span class="marca-num">1</span> <strong>Producto</strong>: cada opción muestra la unidad, el precio y las existencias.</li>
+<li><span class="marca-num">2</span> <strong>Cantidad</strong>: número entero mayor que 0. No puede superar las existencias disponibles.</li>
 <li><span class="marca-num">3</span> Debajo verás el <strong>precio unitario</strong> y las <strong>existencias disponibles</strong> del producto elegido.</li>
 </ul>
 </li>
@@ -40,11 +40,11 @@
 <figure class="captura"><img src="img/facturas-paso-total.webp" alt="Total estimado y botón Guardar venta" loading="lazy"><figcaption>Total estimado y botón Guardar venta</figcaption></figure>
 <ul>
 <li><span class="marca-num">1</span> El <strong>Total estimado</strong> se recalcula al instante con los precios actuales. Al guardar, cada línea conserva ese precio aunque después cambie el catálogo.</li>
-<li><span class="marca-num">2</span> Pulsa <strong>Guardar venta</strong>. El botón cambia a <em>Guardando…</em> para evitar que se guarde dos veces.</li>
+<li><span class="marca-num">2</span> Pulsa <strong>Guardar venta</strong>. El botón cambia a <em>Procesando…</em> para evitar que se guarde dos veces.</li>
 </ul>
 </li>
 <li>
-<p><strong>Listo.</strong> Verás el número de la factura y su total. El stock de cada producto ya se descontó.</p>
+<p><strong>Listo.</strong> Verás el número de la factura y su total. Ya se descontaron de las existencias las unidades vendidas.</p>
 <figure class="captura"><img src="img/facturas-paso-exito.webp" alt="Factura registrada" loading="lazy"><figcaption>Factura registrada</figcaption></figure>
 </li>
 </ol>
@@ -52,10 +52,10 @@
 <h3 id="reglas-del-formulario">Reglas del formulario</h3>
 <ul>
 <li><strong>Cada producto una sola vez</strong>: si un producto ya está en una línea, aparece deshabilitado en las demás. Para vender más, sube la cantidad.</li>
-<li>Los productos <strong>agotados</strong> (stock 0) aparecen deshabilitados.</li>
-<li>Cuando ya elegiste todos los productos con stock, <strong>Agregar producto</strong> se desactiva.</li>
+<li>Los productos <strong>agotados</strong> (sin existencias) aparecen deshabilitados.</li>
+<li>Cuando ya elegiste todos los productos con existencias, <strong>Agregar producto</strong> se desactiva.</li>
 </ul>
-<p>Al guardar, el servidor vuelve a comprobar <strong>todo</strong> dentro de una transacción. Si entre que abriste el formulario y guardaste alguien vendió y ya no alcanza el stock, verás:</p>
+<p>Al guardar, el servidor vuelve a comprobar <strong>todo</strong> dentro de una transacción. Si entre que abriste el formulario y guardaste alguien vendió y ya no hay existencias suficientes, verás:</p>
 <blockquote>
 <p>Las existencias cambiaron y no alcanzan para completar la venta. Revisa las cantidades e inténtalo de nuevo.</p>
 </blockquote>
@@ -125,7 +125,7 @@
 <p><strong>La reposición ocurre una sola vez.</strong> Aunque alguien reenvíe la petición, el servidor responde <em>«Esta factura ya está cancelada; no se repuso el inventario otra vez.»</em></p>
 <div class="pestanas">
 <div class="pestana" data-titulo="Ejemplo del SRS">
-<p>Una venta descontó <strong>3</strong> unidades. Luego se ajustó el stock a mano a <strong>1</strong>. Al cancelar la venta el stock queda en <strong>4</strong> (1 + 3). Una segunda cancelación no cambia nada.</p>
+<p>Una venta descontó <strong>3</strong> unidades. Luego se ajustaron las existencias a <strong>1</strong> unidad. Al cancelar la venta quedan <strong>4</strong> unidades (1 + 3). Una segunda cancelación no cambia nada.</p>
 </div>
 <div class="pestana" data-titulo="Regla del mismo día"><p>Solo se cancela una factura Pagado del día actual en America/Bogota. Una factura anterior se conserva y el servidor rechaza su cancelación.</p></div>
 </div>

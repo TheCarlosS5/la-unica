@@ -9,11 +9,11 @@
 </div>
 <div class="tarjeta-wiki">
 <p class="tarjeta-titulo">Productos</p>
-<p>Catálogo con <strong>unidad de medida</strong> libre (kg, litro, cubeta…), existencias enteras y precio. Marca de <strong>Agotado</strong> cuando el stock llega a 0.</p>
+<p>Catálogo con <strong>unidad de medida</strong> libre (kg, litro, cubeta…), existencias enteras y precio. Marca de <strong>Agotado</strong> cuando las existencias llegan a 0.</p>
 </div>
 <div class="tarjeta-wiki">
 <p class="tarjeta-titulo">Facturas</p>
-<p>Ventas con uno o varios productos con <strong>total en vivo</strong>, descuento automático del stock, comprobante imprimible y <strong>cancelación</strong> que repone el inventario.</p>
+<p>Ventas con uno o varios productos con <strong>total en vivo</strong>, descuento automático de existencias, comprobante imprimible y <strong>cancelación</strong> que repone el inventario.</p>
 </div>
 <div class="tarjeta-wiki">
 <p class="tarjeta-titulo">Reportes</p>

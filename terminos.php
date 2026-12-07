@@ -637,7 +637,7 @@ $versionSoftware = 'Portal de acceso (SRS 1.6 - PAC 2.0 - Ficha 3407799)';
                                 <polyline points="12 6 12 12 16 14"/>
                             </svg>
                         </div>
-                        <h2 class="paso-titulo">3. Control de Stock y Cancelaciones</h2>
+                        <h2 class="paso-titulo">3. Control de existencias y cancelaciones</h2>
                         <p class="paso-texto">
                             Al registrar una venta, factura, detalle, descuento de inventario e historial se guardan en una transacción. El comprobante conserva los nombres, unidades y precios guardados al vender aunque cambie el catálogo.
                         </p>

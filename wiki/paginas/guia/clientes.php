@@ -62,7 +62,7 @@
 <li>Menú → <em>Clientes → <strong>Crear cliente</strong></em>.</li>
 <li>
 <p>Llena el formulario:</p>
-<figure class="captura"><img src="img/clientes-crear-formulario.webp" alt="Formulario de nuevo cliente" loading="lazy"><figcaption>Formulario de nuevo cliente</figcaption></figure>
+<figure class="captura"><img src="img/clientes-crear-formulario.webp" alt="Formulario para crear un cliente" loading="lazy"><figcaption>Formulario para crear un cliente</figcaption></figure>
 <ul>
 <li><span class="marca-num">1</span> <strong>ID del cliente</strong>: el número que identifica al cliente en tu negocio. No se puede cambiar después.</li>
 <li><span class="marca-num">2</span> <strong>Nombre completo</strong>: hasta 100 caracteres.</li>

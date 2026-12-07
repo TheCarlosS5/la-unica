@@ -28,10 +28,10 @@
 <p><strong>Crea el cliente.</strong> Menú → <em>Clientes → Crear cliente</em>. Escribe un ID y el nombre y pulsa <strong>Crear cliente</strong>. Detalle en <a href="index.php?pagina=guia/clientes#crear-un-cliente">Clientes → Crear un cliente</a>.</p>
 </li>
 <li>
-<p><strong>Crea el producto.</strong> Menú → <em>Productos → Crear producto</em>. Escribe nombre, unidad, existencias y precio. Detalle en <a href="index.php?pagina=guia/productos#crear-un-producto">Productos → Crear un producto</a>.</p>
+<p><strong>Crea el producto.</strong> Menú → <em>Productos → Crear producto</em>. Escribe el nombre, la unidad, las existencias iniciales y el precio. Detalle en <a href="index.php?pagina=guia/productos#crear-un-producto">Productos → Crear un producto</a>.</p>
 </li>
 <li>
-<p><strong>Registra la venta.</strong> Menú → <em>Crear factura</em>. Elige el cliente, el producto y la cantidad, y pulsa <strong>Guardar venta</strong>. Verás este aviso:</p>
+<p><strong>Registra la venta.</strong> Menú → <em>Ventas → Crear factura</em>. Elige el cliente, el producto y la cantidad, y pulsa <strong>Guardar venta</strong>. Verás este aviso:</p>
 <figure class="captura"><img src="img/facturas-paso-exito.webp" alt="Aviso de factura registrada" loading="lazy"><figcaption>Aviso de factura registrada</figcaption></figure>
 <p>Detalle en <a href="index.php?pagina=guia/facturas#registrar-una-venta">Facturas → Registrar una venta</a>.</p>
 </li>

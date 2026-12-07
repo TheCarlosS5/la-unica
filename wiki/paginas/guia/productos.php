@@ -58,11 +58,11 @@
 <li>Menú → <em>Productos → <strong>Crear producto</strong></em>.</li>
 <li>
 <p>Llena el formulario:</p>
-<figure class="captura"><img src="img/productos-crear-formulario.webp" alt="Formulario de nuevo producto" loading="lazy"><figcaption>Formulario de nuevo producto</figcaption></figure>
+<figure class="captura"><img src="img/productos-crear-formulario.webp" alt="Formulario para crear un producto" loading="lazy"><figcaption>Formulario para crear un producto</figcaption></figure>
 <ul>
 <li><span class="marca-num">1</span> <strong>Nombre del producto</strong>.</li>
 <li><span class="marca-num">2</span> <strong>Unidad de medida</strong>: cómo lo vendes (<code>kg</code>, <code>litro</code>, <code>pastilla</code>…). Puede modificarse después; las facturas conservan la unidad con la que se vendió.</li>
-<li><span class="marca-num">3</span> <strong>Existencias iniciales</strong>: lo que tienes hoy en bodega. Cada venta lo descuenta y cada cancelación lo repone.</li>
+<li><span class="marca-num">3</span> <strong>Existencias iniciales</strong>: la cantidad que tienes hoy en bodega. Cada venta descuenta unidades y cada cancelación las repone.</li>
 <li><span class="marca-num">4</span> <strong>Precio unitario</strong>: con punto para los decimales (<code>2900.50</code>).</li>
 <li><span class="marca-num">5</span> Pulsa <strong>Crear producto</strong>.</li>
 </ul>
@@ -91,7 +91,7 @@
 </ol>
 </div>
 <p>Si introduces existencias negativas, el servidor rechaza el cambio y conserva el formulario para corregirlo:</p>
-<figure class="captura"><img src="img/productos-editar-error.webp" alt="Error por existencias negativas" loading="lazy"><figcaption>Las existencias no pueden ser negativas</figcaption></figure>
+<figure class="captura"><img src="img/productos-editar-error.webp" alt="Error por existencias negativas" loading="lazy"><figcaption>Las existencias negativas no se guardan</figcaption></figure>
 <div class="aviso aviso-note">
 <p class="aviso-titulo">Cambiar el precio no altera facturas anteriores</p>
 <p>Cada línea de factura guarda el precio <strong>del momento de la venta</strong>. Si subes el arroz de $4.800 a $5.000, las ventas nuevas usan $5.000 y la factura #1 conserva su total con $4.800.</p>

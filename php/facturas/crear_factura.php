@@ -203,7 +203,7 @@ foreach ($productos as $producto) {
         $productosDisponibles++;
     }
     $etiqueta = $producto['nombre'] . ' · ' . $producto['unidad_medida'] . ' · '
-        . formatearMonedaCop($producto['precio_unitario']) . ' · existencias: ' . $stockProducto;
+        . formatearMonedaCop($producto['precio_unitario']) . ' · existencias disponibles: ' . $stockProducto;
     $opcionesProductos .= '<option value="' . $idProducto . '" data-stock="' . $stockProducto
         . '" data-precio="' . h((string)$producto['precio_unitario']) . '"'
         . ($stockProducto < 1 ? ' disabled' : '') . '>' . h($etiqueta) . '</option>';
@@ -263,9 +263,8 @@ require __DIR__ . '/../includes/menu.php';
                             <option value="<?= (int)$cliente['id_cliente'] ?>" <?= $clienteSeleccionado === (string)$cliente['id_cliente'] ? 'selected' : '' ?>><?= h($cliente['nombre']) ?> · Doc. <?= (int)$cliente['id_cliente'] ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <?php if ($errorCliente): ?><p class="error-campo" id="error-cliente"><?= h($mensajeError) ?></p><?php endif; ?>
                 </div>
-
-                <?php if ($errorCliente): ?><p class="error-campo" id="error-cliente"><?= h($mensajeError) ?></p><?php endif; ?>
                 <div class="factura-lineas-cabecera">
                     <div><h3>Productos</h3><p class="ayuda">Cada producto puede agregarse una sola vez; ajusta su cantidad.</p></div>
                     <button class="boton secundario" type="button" id="agregar-linea-factura">Agregar producto</button>
@@ -277,17 +276,19 @@ require __DIR__ . '/../includes/menu.php';
                         <div class="factura-linea" data-linea-factura>
                             <div class="campo factura-producto-campo">
                                 <label for="id_producto_<?= $indice ?>">Producto</label>
-                                <select id="id_producto_<?= $indice ?>" name="id_producto[]" data-producto-select required <?= $errorLineas ? 'aria-invalid="true" aria-describedby="error-lineas"' : '' ?>>
+                                <select id="id_producto_<?= $indice ?>" name="id_producto[]" data-producto-select required>
                                     <?php
                                     $opcionesLinea = str_replace('<option value="' . h((string)$linea['id_producto']) . '"', '<option value="' . h((string)$linea['id_producto']) . '" selected', $opcionesProductos);
                                     echo $opcionesLinea;
                                     ?>
                                 </select>
                                 <span class="ayuda" data-detalle-producto>Selecciona un producto para consultar precio y existencias.</span>
+                                <span class="error-campo" data-error-producto hidden></span>
                             </div>
                             <div class="campo factura-cantidad-campo">
                                 <label for="cantidad_<?= $indice ?>">Cantidad</label>
-                                <input id="cantidad_<?= $indice ?>" name="cantidad[]" type="number" min="1" max="2147483647" step="1" inputmode="numeric" value="<?= h($linea['cantidad']) ?>" data-cantidad required <?= $errorLineas ? 'aria-invalid="true" aria-describedby="error-lineas"' : '' ?>>
+                                <input id="cantidad_<?= $indice ?>" name="cantidad[]" type="number" min="1" max="2147483647" step="1" inputmode="numeric" value="<?= h($linea['cantidad']) ?>" data-cantidad required>
+                                <span class="error-campo" data-error-cantidad hidden></span>
                             </div>
                             <button class="boton-peligro factura-quitar-linea" type="button" data-quitar-linea aria-label="Quitar este producto">Quitar</button>
                         </div>
@@ -298,12 +299,14 @@ require __DIR__ . '/../includes/menu.php';
                     <div class="factura-linea" data-linea-factura>
                         <div class="campo factura-producto-campo">
                             <label>Producto</label>
-                            <select name="id_producto[]" data-producto-select required <?= $errorLineas ? 'aria-invalid="true" aria-describedby="error-lineas"' : '' ?>><?= $opcionesProductos ?></select>
+                            <select name="id_producto[]" data-producto-select required><?= $opcionesProductos ?></select>
                             <span class="ayuda" data-detalle-producto>Selecciona un producto para consultar precio y existencias.</span>
+                            <span class="error-campo" data-error-producto hidden></span>
                         </div>
                         <div class="campo factura-cantidad-campo">
                             <label>Cantidad</label>
-                            <input name="cantidad[]" type="number" min="1" max="2147483647" step="1" inputmode="numeric" value="1" data-cantidad required <?= $errorLineas ? 'aria-invalid="true" aria-describedby="error-lineas"' : '' ?>>
+                            <input name="cantidad[]" type="number" min="1" max="2147483647" step="1" inputmode="numeric" value="1" data-cantidad required>
+                            <span class="error-campo" data-error-cantidad hidden></span>
                         </div>
                         <button class="boton-peligro factura-quitar-linea" type="button" data-quitar-linea aria-label="Quitar este producto">Quitar</button>
                     </div>
@@ -316,7 +319,7 @@ require __DIR__ . '/../includes/menu.php';
                 </div>
 
                 <div class="fila-botones">
-                    <button type="submit" data-texto-envio="Guardando…">
+                    <button type="submit">
                         <svg class="boton-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11z" /><path d="M17 21v-8H7v8M7 3v5h8" /></svg>
                         <span>Guardar venta</span>
                     </button>

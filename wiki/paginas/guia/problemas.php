@@ -43,11 +43,11 @@
 <li>La carpeta <code>assets/</code> no está junto a <code>php/</code>. Revisa la <a href="index.php?pagina=guia/instalacion#estructura-que-debes-tener">estructura</a>.</li>
 </ul>
 <h2 id="no-puedo-eliminar-un-cliente-o-producto">No puedo eliminar un cliente o producto</h2>
-<p>Es intencional: tiene <strong>historial de facturas</strong> (verás el candado <em>En facturas</em>). Las facturas nunca se borran, así que sus clientes y productos tampoco. Para un producto que ya no vendes, deja el stock en 0.</p>
+<p>Es intencional: tiene <strong>historial de facturas</strong> (verás el candado <em>En facturas</em>). Las facturas nunca se borran, así que sus clientes y productos tampoco. Para un producto que ya no vendes, deja sus existencias en 0.</p>
 <h2 id="un-producto-no-aparece-al-hacer-una-factura">Un producto no aparece al hacer una factura</h2>
-<p>Está <strong>agotado</strong> (stock 0) o ya lo elegiste en otra línea. Repón stock en <em>Productos → Editar</em> o ajusta la cantidad de la línea existente.</p>
+<p>Está <strong>agotado</strong> (sin existencias) o ya lo elegiste en otra línea. Repón existencias en <em>Productos → Editar</em> o ajusta la cantidad de la línea existente.</p>
 <h2 id="las-existencias-cambiaron-y-no-alcanzan-para-completar-la-venta">«Las existencias cambiaron y no alcanzan para completar la venta»</h2>
-<p>Entre que abriste el formulario y guardaste, el stock bajó (otra venta en otra pestaña, o alguien editó el producto). No se guardó nada. Revisa las cantidades y vuelve a guardar.</p>
+<p>Entre que abriste el formulario y guardaste, las existencias bajaron (otra venta en otra pestaña, o alguien editó el producto). No se guardó nada. Revisa las cantidades y vuelve a guardar.</p>
 <h2 id="el-total-de-una-factura-antigua-cambió">El total de una factura antigua cambió</h2>
 <p>No es un error: el esquema no guarda precio histórico. Ver la <a href="index.php?pagina=guia/faq#por-qué-cambió-el-total-de-una-factura-vieja">FAQ</a>.</p>
 <h2 id="el-video-no-aparece">El video no aparece</h2>

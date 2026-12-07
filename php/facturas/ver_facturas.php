@@ -123,35 +123,35 @@ require __DIR__ . '/../includes/menu.php';
         <?php if ($terminoBusqueda !== '' || $fechaBusqueda !== ''): ?>
             <a class="boton secundario" href="ver_facturas.php">Limpiar búsqueda</a>
         <?php else: ?>
-            <a class="boton" href="crear_factura.php">Registrar una venta</a>
+            <a class="boton" href="crear_factura.php">Crear factura</a>
         <?php endif; ?>
     </div>
 <?php else: ?>
-    <p class="facturas-conteo" role="status">Facturas encontradas: <?= count($facturas) ?></p>
+    <?php mostrarPaginacion($paginacion); ?>
     <div class="tabla-wrap tabla-contenedor">
-        <table class="tabla">
-            <thead>
-                <tr>
-                    <th scope="col">Factura</th>
-                    <th scope="col">Fecha</th>
-                    <th scope="col">Cliente</th>
-                    <th scope="col">Estado</th>
-                    <th scope="col" class="texto-centro">Líneas</th>
-                    <th scope="col" class="texto-derecha">Total</th>
-                    <th scope="col" class="texto-derecha">Acciones</th>
+        <table class="tabla listado-adaptable" role="table">
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th role="columnheader" scope="col">Factura</th>
+                    <th role="columnheader" scope="col">Fecha</th>
+                    <th role="columnheader" scope="col">Cliente</th>
+                    <th role="columnheader" scope="col">Estado</th>
+                    <th role="columnheader" scope="col" class="texto-centro">Líneas</th>
+                    <th role="columnheader" scope="col" class="texto-derecha">Total</th>
+                    <th role="columnheader" scope="col" class="texto-derecha">Acciones</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
                 <?php foreach ($facturas as $factura): ?>
                     <?php $fechaMostrar = !empty($factura['fecha_factura']) ? (new DateTimeImmutable($factura['fecha_factura']))->format('d/m/Y H:i') : 'Sin fecha registrada'; ?>
-                    <tr>
-                        <td><span class="chip-id">#<?= (int)$factura['id_factura'] ?></span></td>
-                        <td><span class="celda-fecha"><?= h($fechaMostrar) ?></span></td>
-                        <td><span class="celda-destacada"><?= h($factura['cliente']) ?></span></td>
-                        <td><span class="estado-factura <?= strtolower(h($factura['estado_factura'])) ?>"><span aria-hidden="true"><?= $factura['estado_factura'] === 'Pagado' ? '✓' : '×' ?></span> <?= h($factura['estado_factura']) ?></span></td>
-                        <td class="texto-centro"><?= (int)$factura['cantidad_lineas'] ?></td>
-                        <td class="texto-derecha celda-destacada"><?= h(formatearMonedaCop($factura['total_factura'])) ?></td>
-                        <td class="texto-derecha"><a class="boton boton-secundario boton-factura-detalle" href="imprimir_factura.php?id=<?= (int)$factura['id_factura'] ?>">Ver / imprimir</a></td>
+                    <tr role="row">
+                        <td role="cell"><span class="listado-etiqueta" aria-hidden="true">Factura</span><span class="chip-id">#<?= (int)$factura['id_factura'] ?></span></td>
+                        <td role="cell"><span class="listado-etiqueta" aria-hidden="true">Fecha</span><span class="celda-fecha"><?= h($fechaMostrar) ?></span></td>
+                        <td role="cell"><span class="listado-etiqueta" aria-hidden="true">Cliente</span><span class="celda-destacada"><?= h($factura['cliente']) ?></span></td>
+                        <td role="cell"><span class="listado-etiqueta" aria-hidden="true">Estado</span><span class="estado-factura <?= strtolower(h($factura['estado_factura'])) ?>"><span aria-hidden="true"><?= $factura['estado_factura'] === 'Pagado' ? '✓' : '×' ?></span> <?= h($factura['estado_factura']) ?></span></td>
+                        <td role="cell" class="texto-centro"><span class="listado-etiqueta" aria-hidden="true">Líneas</span><?= (int)$factura['cantidad_lineas'] ?></td>
+                        <td role="cell" class="texto-derecha celda-destacada"><span class="listado-etiqueta" aria-hidden="true">Total</span><?= h(formatearMonedaCop($factura['total_factura'])) ?></td>
+                        <td role="cell" class="listado-acciones texto-derecha"><span class="listado-etiqueta" aria-hidden="true">Acciones</span><a class="boton boton-secundario boton-factura-detalle" href="imprimir_factura.php?id=<?= (int)$factura['id_factura'] ?>">Ver / imprimir</a></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

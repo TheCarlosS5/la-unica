@@ -120,35 +120,40 @@ require __DIR__ . '/../includes/menu.php';
     </div>
 <?php else: ?>
     <div class="tabla-wrap tabla-contenedor">
-        <table class="tabla">
-            <thead>
-                <tr>
-                    <th scope="col">Documento</th>
-                    <th scope="col">Nombre</th>
-                    <th scope="col">Fecha de registro</th>
-                    <th scope="col">Facturas</th>
-                    <th scope="col" class="texto-derecha">Acciones</th>
+        <table class="tabla listado-adaptable" role="table">
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th role="columnheader" scope="col">Documento</th>
+                    <th role="columnheader" scope="col">Nombre</th>
+                    <th role="columnheader" scope="col">Fecha de registro</th>
+                    <th role="columnheader" scope="col">Facturas</th>
+                    <th role="columnheader" scope="col" class="texto-derecha">Acciones</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
                 <?php foreach ($clientes as $cliente): ?>
-                    <tr>
-                        <td>
+                    <tr role="row">
+                        <td role="cell">
+                            <span class="listado-etiqueta" aria-hidden="true">Documento</span>
                             <span class="chip-id">#<?= h($cliente['id_cliente']) ?></span>
                         </td>
-                        <td>
+                        <td role="cell">
+                            <span class="listado-etiqueta" aria-hidden="true">Nombre</span>
                             <span class="celda-destacada"><?= h($cliente['nombre']) ?></span>
                         </td>
-                        <td>
+                        <td role="cell">
+                            <span class="listado-etiqueta" aria-hidden="true">Fecha de registro</span>
                             <span class="celda-fecha"><?= h($cliente['fecha_registro']) ?></span>
                         </td>
-                        <td>
+                        <td role="cell">
+                            <span class="listado-etiqueta" aria-hidden="true">Facturas</span>
                             <span class="insignia-facturas <?= (int)$cliente['total_facturas'] > 0 ? 'con-facturas' : 'sin-facturas' ?>">
                                 <?= h($cliente['total_facturas']) ?> <?= (int)$cliente['total_facturas'] === 1 ? 'factura' : 'facturas' ?>
                             </span>
                         </td>
-                        <td>
-                            <div class="acciones" style="justify-content: flex-end;">
+                        <td role="cell" class="listado-acciones">
+                            <span class="listado-etiqueta" aria-hidden="true">Acciones</span>
+                            <div class="acciones acciones-listado">
                                 <a class="editar" href="editar_cliente.php?id=<?= h($cliente['id_cliente']) ?>" title="Editar cliente #<?= h($cliente['id_cliente']) ?>">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />

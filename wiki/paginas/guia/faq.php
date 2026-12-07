@@ -10,9 +10,9 @@
 <h2 id="puedo-cambiar-la-unidad-de-un-producto">¿Puedo cambiar la unidad de un producto?</h2>
 <p>Sí. Puedes editar la unidad del catálogo; las facturas conservan el nombre, la unidad y el precio con que se vendió.</p>
 <h2 id="puedo-editar-o-borrar-una-factura">¿Puedo editar o borrar una factura?</h2>
-<p>No. Si te equivocaste, <strong>cancela</strong> la factura (repone el stock) y registra una nueva. Las facturas y sus líneas nunca se eliminan.</p>
+<p>No. Si te equivocaste, <strong>cancela</strong> la factura (repone las existencias) y registra una nueva. Las facturas y sus líneas nunca se eliminan.</p>
 <h2 id="puedo-cancelar-una-factura-dos-veces">¿Puedo cancelar una factura dos veces?</h2>
-<p>No. La segunda vez el servidor responde <em>«Esta factura ya está cancelada; no se repuso el inventario otra vez.»</em> La reposición de stock ocurre una sola vez.</p>
+<p>No. La segunda vez el servidor responde <em>«Esta factura ya está cancelada; no se repuso el inventario otra vez.»</em> La reposición de existencias ocurre una sola vez.</p>
 <h2 id="para-qué-sirve-el-estado-pendiente-si-la-app-no-lo-usa">¿Hay ventas pendientes o registro de pagos?</h2><p>No en esta versión. Solo se guardan Pagado y Cancelado. Las referencias a crédito y pagos de versiones anteriores no describen la operación actual.</p>
 <h2 id="puedo-tener-dos-clientes-con-el-mismo-nombre">¿Puedo tener dos clientes con el mismo nombre?</h2>
 <p>Sí. Solo el <strong>ID</strong> es único. Usa la búsqueda por ID para distinguirlos.</p>
@@ -23,7 +23,7 @@
 <h2 id="el-comprobante-sirve-como-factura-legal">¿El comprobante sirve como factura legal?</h2>
 <p>No. Es un <strong>comprobante interno</strong>; no es factura electrónica ni documento fiscal.</p>
 <h2 id="qué-pasa-si-dos-personas-venden-el-mismo-producto-a-la-vez">¿Qué pasa si dos personas venden el mismo producto a la vez?</h2>
-<p>La venta corre en una transacción que <strong>bloquea</strong> las filas de los productos (<code>SELECT … FOR UPDATE</code>) en orden de ID. La segunda espera a la primera y, si ya no hay stock suficiente, se rechaza sin cambios. Ver <a href="index.php?pagina=tecnico/flujo-de-ventas">Flujo de ventas</a>.</p>
+<p>La venta corre en una transacción que <strong>bloquea</strong> las filas de los productos (<code>SELECT … FOR UPDATE</code>) en orden de ID. La segunda espera a la primera y, si ya no hay existencias suficientes, se rechaza sin cambios. Ver <a href="index.php?pagina=tecnico/flujo-de-ventas">Flujo de ventas</a>.</p>
 <h2 id="funciona-con-xampp-o-wamp">¿Funciona con XAMPP o WAMP?</h2>
 <p>Debería, siempre que tengan <strong>MySQL 8.0.16+</strong> (XAMPP trae MariaDB; las versiones recientes soportan <code>CHECK</code> y <code>DEFAULT (expresión)</code>, pero el entorno documentado es Laragon) y PHP con <code>mysqli</code>. Usa PHP 8.2 o posterior con mysqli, mysqlnd y mbstring y ajusta el puerto en <code>conexion.local.php</code> o DB_PORT.</p>
 <h2 id="hay-modo-oscuro">¿Hay modo oscuro?</h2>

@@ -119,7 +119,7 @@ require __DIR__ . '/acciones_impresion.php';
     </div>
 </div>
 
-<form class="filtros-facturas filtros-historial" method="get" action="ventas.php" aria-label="Filtrar ventas">
+<form class="filtros-facturas filtros-historial" method="get" data-carga action="ventas.php" aria-label="Filtrar ventas">
     <div class="campo">
         <label for="desde">Desde</label>
         <input id="desde" name="desde" type="date" value="<?= h($desde) ?>" required>

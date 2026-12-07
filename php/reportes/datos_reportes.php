@@ -81,7 +81,7 @@ function catalogoReportes(): array
         'stock_productos' => [
             'archivo' => 'existencias_productos.php',
             'titulo' => 'Existencias de productos',
-            'descripcion' => 'Muestra stock y precio unitario vigente, desde la menor existencia.',
+            'descripcion' => 'Muestra las existencias y el precio unitario, ordenados por cantidad disponible.',
             'fuente' => 'Consulta de las tablas de esta versión',
             'nota' => 'El orden ascendente permite revisar primero las existencias más bajas. El precio mostrado es el precio actual del catálogo.',
             'vacio' => 'Todavía no hay productos registrados.',

@@ -106,7 +106,7 @@ if ($seccionActual === '') {
                                 </svg>
                                 <span>Facturas</span>
                             </a>
-                            <a class="nav-subenlace<?= $paginaActual === 'crear_factura.php' ? ' activo' : '' ?>" href="<?= h($baseUrl) ?>/php/facturas/crear_factura.php" title="Registrar una nueva factura" <?= $paginaActual === 'crear_factura.php' ? ' aria-current="page"' : '' ?>>
+                            <a class="nav-subenlace<?= $paginaActual === 'crear_factura.php' ? ' activo' : '' ?>" href="<?= h($baseUrl) ?>/php/facturas/crear_factura.php" title="Crear factura" <?= $paginaActual === 'crear_factura.php' ? ' aria-current="page"' : '' ?>>
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="12" y1="5" x2="12" y2="19" />
                                     <line x1="5" y1="12" x2="19" y2="12" />
@@ -130,7 +130,7 @@ if ($seccionActual === '') {
                                 </svg>
                                 <span>Clientes</span>
                             </a>
-                            <a class="nav-subenlace<?= $paginaActual === 'crear_cliente.php' ? ' activo' : '' ?>" href="<?= h($baseUrl) ?>/php/clientes/crear_cliente.php" title="Crear nuevo cliente" <?= $paginaActual === 'crear_cliente.php' ? ' aria-current="page"' : '' ?>>
+                            <a class="nav-subenlace<?= $paginaActual === 'crear_cliente.php' ? ' activo' : '' ?>" href="<?= h($baseUrl) ?>/php/clientes/crear_cliente.php" title="Crear cliente" <?= $paginaActual === 'crear_cliente.php' ? ' aria-current="page"' : '' ?>>
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="12" y1="5" x2="12" y2="19" />
                                     <line x1="5" y1="12" x2="19" y2="12" />
@@ -148,7 +148,7 @@ if ($seccionActual === '') {
                                 </svg>
                                 <span>Productos</span>
                             </a>
-                            <a class="nav-subenlace<?= $paginaActual === 'crear_producto.php' ? ' activo' : '' ?>" href="<?= h($baseUrl) ?>/php/productos/crear_producto.php" title="Crear nuevo producto" <?= $paginaActual === 'crear_producto.php' ? ' aria-current="page"' : '' ?>>
+                            <a class="nav-subenlace<?= $paginaActual === 'crear_producto.php' ? ' activo' : '' ?>" href="<?= h($baseUrl) ?>/php/productos/crear_producto.php" title="Crear producto" <?= $paginaActual === 'crear_producto.php' ? ' aria-current="page"' : '' ?>>
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="12" y1="5" x2="12" y2="19" />
                                     <line x1="5" y1="12" x2="19" y2="12" />
